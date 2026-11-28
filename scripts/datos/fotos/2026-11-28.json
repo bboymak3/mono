@@ -1,0 +1,206 @@
+{
+  "lote": "2026-11-28",
+  "nota": "Fotos enviadas por el dueño; comunas asignadas a las que tenían menos trabajos publicados.",
+  "fotos": [
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/c028ba46-image.jpg",
+      "nombre_original": "208513.jpg",
+      "marca": "Mazda",
+      "modelo": "CX-5",
+      "material": "cuero perforado",
+      "comuna": "la-florida",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-mazda-cx-5-cuero-perforado-la-florida.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/2a890ce8-image.jpg",
+      "nombre_original": "208500.jpg",
+      "marca": "Mazda",
+      "modelo": "CX-5",
+      "material": "cuero perforado",
+      "comuna": "la-florida",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-mazda-cx-5-cuero-perforado-la-florida-2.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/f404a03e-image.jpg",
+      "nombre_original": "208512.jpg",
+      "marca": "Toyota",
+      "modelo": "4Runner",
+      "material": "cuero liso",
+      "comuna": "penalolen",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-toyota-4runner-cuero-liso-penalolen.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/d027518c-image.jpg",
+      "nombre_original": "208506.jpg",
+      "marca": "Toyota",
+      "modelo": "4Runner",
+      "material": "cuero liso",
+      "comuna": "penalolen",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-toyota-4runner-cuero-liso-penalolen-2.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/052f395b-image.jpg",
+      "nombre_original": "208511.jpg",
+      "marca": "Hyundai",
+      "modelo": "Tucson",
+      "material": "cuero perforado",
+      "comuna": "macul",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-hyundai-tucson-cuero-perforado-macul.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/89de14e7-image.jpg",
+      "nombre_original": "208510.jpg",
+      "marca": "Volkswagen",
+      "modelo": "Golf GTI",
+      "material": "alcántara",
+      "comuna": "puente-alto",
+      "categoria": "alcantara",
+      "archivo": "/images/trabajos/tapizado-volante-volkswagen-golf-gti-alcantara-puente-alto.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/08cb14f2-image.jpg",
+      "nombre_original": "208507.jpg",
+      "marca": "Volkswagen",
+      "modelo": "Golf GTI",
+      "material": "alcántara",
+      "comuna": "puente-alto",
+      "categoria": "alcantara",
+      "archivo": "/images/trabajos/tapizado-volante-volkswagen-golf-gti-alcantara-puente-alto-2.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/afd14006-image.jpg",
+      "nombre_original": "208509.jpg",
+      "marca": "Mazda",
+      "modelo": "3",
+      "material": "cuero perforado",
+      "comuna": "san-miguel",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-mazda-3-cuero-perforado-san-miguel.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/a57b0710-image.jpg",
+      "nombre_original": "208489.jpg",
+      "marca": "Mazda",
+      "modelo": "3",
+      "material": "cuero perforado",
+      "comuna": "san-miguel",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-mazda-3-cuero-perforado-san-miguel-2.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/e772f817-image.jpg",
+      "nombre_original": "208508.jpg",
+      "marca": "Mitsubishi",
+      "modelo": "",
+      "material": "cuero liso",
+      "comuna": "estacion-central",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-mitsubishi-cuero-liso-estacion-central.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/8bcaa66f-image.jpg",
+      "nombre_original": "208505.jpg",
+      "marca": "Mitsubishi",
+      "modelo": "",
+      "material": "cuero liso",
+      "comuna": "estacion-central",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-mitsubishi-cuero-liso-estacion-central-2.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/c50848d2-image.jpg",
+      "nombre_original": "208490.jpg",
+      "marca": "Mitsubishi",
+      "modelo": "",
+      "material": "cuero liso",
+      "comuna": "estacion-central",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-mitsubishi-cuero-liso-estacion-central-3.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/0cd09533-image.jpg",
+      "nombre_original": "208504.jpg",
+      "marca": "Hyundai",
+      "modelo": "Creta",
+      "material": "cuero perforado",
+      "comuna": "cerrillos",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-hyundai-creta-cuero-perforado-cerrillos.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/c2928f2f-image.jpg",
+      "nombre_original": "208502.jpg",
+      "marca": "JAC",
+      "modelo": "",
+      "material": "cuero liso",
+      "comuna": "recoleta",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-jac-cuero-liso-recoleta.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/7dd53232-image.jpg",
+      "nombre_original": "208501.jpg",
+      "marca": "JAC",
+      "modelo": "",
+      "material": "cuero liso",
+      "comuna": "recoleta",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-jac-cuero-liso-recoleta-2.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/a4f4ae4e-image.jpg",
+      "nombre_original": "208497.jpg",
+      "marca": "Volkswagen",
+      "modelo": "Amarok",
+      "material": "cuero perforado",
+      "comuna": "colina",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-volkswagen-amarok-cuero-perforado-colina.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/82e0e528-image.jpg",
+      "nombre_original": "208496.jpg",
+      "marca": "Honda",
+      "modelo": "Civic",
+      "material": "cuero perforado",
+      "comuna": "huechuraba",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-honda-civic-cuero-perforado-huechuraba.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/0901c57c-image.jpg",
+      "nombre_original": "208494.jpg",
+      "marca": "Honda",
+      "modelo": "Civic",
+      "material": "cuero perforado",
+      "comuna": "huechuraba",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-honda-civic-cuero-perforado-huechuraba-2.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/1bd979f7-image.jpg",
+      "nombre_original": "208495.jpg",
+      "marca": "Ford",
+      "modelo": "F-150",
+      "material": "cuero liso",
+      "comuna": "buin",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-ford-f-150-cuero-liso-buin.webp"
+    },
+    {
+      "origen": "/root/.claude/uploads/19750251-3c74-5ed2-8beb-a52bc2a15876/514a027c-image.jpg",
+      "nombre_original": "208493.jpg",
+      "marca": "Kia",
+      "modelo": "Seltos",
+      "material": "cuero perforado",
+      "comuna": "san-bernardo",
+      "categoria": "cuero",
+      "archivo": "/images/trabajos/tapizado-volante-kia-seltos-cuero-perforado-san-bernardo.webp"
+    }
+  ]
+}

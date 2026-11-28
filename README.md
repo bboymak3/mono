@@ -21,6 +21,7 @@ Cloudflare Pages desde la rama `main`.
 | `js/marcas-modal.js` | Modal "Marcas y Modelos" con carrusel de logos y tarjetas de vehículos |
 | `js/instagram-modal.js` | Modal de Instagram y perfil de Google + botones flotantes (Tienda, Instagram, Google) |
 | `images/marcas/` | Logos SVG de marcas |
+| `images/trabajos/` | Fotos de trabajos publicadas con `scripts/publicar_fotos.py` (nombre con vehículo, material y comuna) |
 | `scripts/` | Generadores y optimizadores (ver abajo) |
 | `sitemap.xml`, `image-sitemap.xml`, `robots.txt`, `_redirects` | SEO y redirecciones |
 | `docs/seo-auditoria.md` | Auditoría SEO con el estado de cada corrección |
@@ -38,6 +39,7 @@ Requisitos: Python 3 con Pillow, y Node para compilar Tailwind.
 | Imágenes nuevas en cualquier página | `python3 scripts/optimizar_imagenes.py` (WebP, width/height, carga diferida) |
 | Datos de una comuna | `python3 scripts/contenido_comunas.py` |
 | Páginas o imágenes del sitio | `python3 scripts/generar_sitemap_imagenes.py` |
+| Fotos nuevas de trabajos (el dueño las envía) | Seguir la skill `.claude/skills/fotos-volantes/SKILL.md`: `python3 scripts/publicar_fotos.py scripts/datos/fotos/<lote>.json` |
 | Clases de Tailwind nuevas en HTML o JS | `npx tailwindcss@3.4.17 -c tailwind.config.js -i css/tailwind.src.css -o css/tailwind.css --minify` |
 
 Los scripts son idempotentes: volver a ejecutarlos no genera cambios si nada cambió.
@@ -48,6 +50,11 @@ Datos fijos que conviene tener a mano:
 - Perfil de Google: `https://maps.app.goo.gl/rjAGwm62YevVtvf1A`
 
 ## Historial de cambios
+
+### 28 de noviembre de 2026
+
+- 20 fotos nuevas de 12 trabajos (Mazda CX-5 y 3, Toyota 4Runner, Hyundai Tucson y Creta, VW Golf GTI y Amarok, Mitsubishi, JAC, Honda Civic, Ford F-150, Kia Seltos) publicadas en 12 comunas, en la página Galería y en la galería de la portada.
+- Nueva skill `fotos-volantes` y script `scripts/publicar_fotos.py` para publicar fotos de trabajos siempre de la misma forma.
 
 ### 20 de noviembre de 2026
 
