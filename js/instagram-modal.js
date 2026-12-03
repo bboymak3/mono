@@ -65,8 +65,17 @@
     }
 
     // Botones redondos flotantes, presentes en todas las páginas
-    /* Botones flotantes deshabilitados — ahora están en el navbar */
-    function crearFlotantes() { return; }
+    /* Solo crear botón flotante de Tienda (Instagram y Google están en el navbar) */
+    function crearFlotantes() {
+        var tienda = document.createElement('a');
+        tienda.className = 'tienda-flotante';
+        tienda.href = URL_TIENDA;
+        tienda.target = '_blank';
+        tienda.rel = '_noopener';
+        tienda.setAttribute('aria-label', 'Ir a la tienda');
+        tienda.innerHTML = '<i class="fas fa-shopping-bag"></i><span>Tienda</span>';
+        document.body.appendChild(tienda);
+    }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', crearFlotantes);
     else crearFlotantes();
 
