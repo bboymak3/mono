@@ -65,25 +65,8 @@
     }
 
     // Botones redondos flotantes, presentes en todas las páginas
-    function crearFlotantes() {
-        var caja = document.createElement('div');
-        caja.className = 'social-flotantes';
-        caja.innerHTML =
-            '<button type="button" class="social-circulo social-ig" data-open-instagram aria-label="Instagram de Mono Cromático">' +
-                '<i class="fab fa-instagram"></i></button>' +
-            '<a class="social-circulo social-google" href="' + URL_GOOGLE + '" target="_blank" rel="noopener" aria-label="Perfil de Google de Mono Cromático">' +
-                '<i class="fab fa-google"></i></a>';
-        document.body.appendChild(caja);
-        // "Tienda" va aparte, a la izquierda, justo encima del botón Llamar de la barra inferior
-        var tienda = document.createElement('a');
-        tienda.className = 'tienda-flotante';
-        tienda.href = URL_TIENDA;
-        tienda.target = '_blank';
-        tienda.rel = 'noopener';
-        tienda.setAttribute('aria-label', 'Ir a la tienda');
-        tienda.innerHTML = '<i class="fas fa-shopping-bag"></i><span>Tienda</span>';
-        document.body.appendChild(tienda);
-    }
+    /* Botones flotantes deshabilitados — ahora están en el navbar */
+    function crearFlotantes() { return; }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', crearFlotantes);
     else crearFlotantes();
 
