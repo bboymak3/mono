@@ -38,6 +38,7 @@ Requisitos: Python 3 con Pillow, y Node para compilar Tailwind.
 | Fichas de vehículos (datos en `scripts/datos/vehiculos.json`) o la landing de cubre volantes | `python3 scripts/generar_landings.py` (también optimiza imágenes) |
 | Imágenes nuevas en cualquier página | `python3 scripts/optimizar_imagenes.py` (WebP, width/height, carga diferida) |
 | Datos de una comuna | `python3 scripts/contenido_comunas.py` |
+| Estructura de las landings de comunas (preguntas frecuentes, bloque Conoce, fotos en el contenido) | `python3 scripts/landing_comunas.py` |
 | Páginas o imágenes del sitio | `python3 scripts/generar_sitemap_imagenes.py` |
 | Fotos nuevas de trabajos (el dueño las envía) | Seguir la skill `.claude/skills/fotos-volantes/SKILL.md`: `python3 scripts/publicar_fotos.py scripts/datos/fotos/<lote>.json` |
 | Clases de Tailwind nuevas en HTML o JS | `npx tailwindcss@3.4.17 -c tailwind.config.js -i css/tailwind.src.css -o css/tailwind.css --minify` |
@@ -50,6 +51,13 @@ Datos fijos que conviene tener a mano:
 - Perfil de Google: `https://maps.app.goo.gl/rjAGwm62YevVtvf1A`
 
 ## Historial de cambios
+
+### 21 de diciembre de 2026
+
+- Las 52 landings de comunas quedan completas: 9 preguntas frecuentes visibles (y en los datos para Google), bloque "Conoce Mono Cromático" con Galería, Quiénes Somos, Contacto, WhatsApp, Instagram y perfil de Google, y las fotos de "Últimos Trabajos" en el contenido principal. Script `scripts/landing_comunas.py`.
+- En la página Comunas y en la portada, cada comuna es un enlace a su landing; el buscador muestra un enlace a la comuna encontrada.
+- Botones de Instagram y Google en la barra superior de todas las páginas (antes solo en la portada).
+- El generador de fichas de vehículos conserva el widget de Grúas Cortes y toma bien el footer.
 
 ### 28 de noviembre de 2026
 

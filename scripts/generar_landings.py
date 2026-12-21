@@ -86,10 +86,15 @@ def wa(msg):
 TPL = open(os.path.join(ROOT, 'comunas/nunoa.html'), encoding='utf-8').read()
 NAV = TPL[TPL.index('<nav class="fixed'):TPL.index('</nav>') + len('</nav>')]
 GOLD_STYLE = TPL[TPL.index('    <style>\n        .btn-galeria-gold'):TPL.index('    <link rel="stylesheet" href="/css/ios-layer.css">')]
-FOOTER_MAIN = TPL[TPL.index('<footer class="bg-black text-gray-300 py-12'):TPL.index('    <!-- Últimos Trabajos')].rstrip() + '\n</footer>'
+_ini_footer = TPL.index('<footer class="bg-black text-gray-300 py-12')
+FOOTER_MAIN = TPL[_ini_footer:TPL.index('</footer>', _ini_footer)].rstrip() + '\n</footer>'
 LIGHTBOX = TPL[TPL.index('<!-- Lightbox modal -->'):TPL.index('<!-- Leaflet + script -->')]
 LIGHTBOX_JS = TPL[TPL.index('<!-- Lightbox JS -->'):TPL.index('    <!-- Footer -->')]
 FOOTER_CREDITO = TPL[TPL.index('    <!-- Footer -->'):TPL.index('    <script src="/js/marcas-modal.js"')]
+# Widget de Grúas Cortes (agregado a mano en todas las páginas): se copia tal cual de la plantilla
+WIDGET_GRUAS = TPL[TPL.index('<!-- WIDGET GRÚAS CORTES -->'):TPL.index('</body>')]
+_ini_css = TPL.rindex('<style>', 0, TPL.index('/* WIDGET GRÚAS CORTES */'))
+WIDGET_GRUAS_CSS = TPL[_ini_css:TPL.index('</style>', _ini_css) + len('</style>\n')]
 assert '/cubre-volantes' in NAV and 'makeseo.app' in FOOTER_CREDITO
 
 
@@ -140,7 +145,7 @@ body {{ font-family: "Poppins", sans-serif; }}
 {extra_style}</style>
 
 {GOLD_STYLE}    <link rel="stylesheet" href="/css/ios-layer.css">
-</head>
+{WIDGET_GRUAS_CSS}</head>
 <body class="bg-gray-50 text-gray-900 font-poppins flex flex-col min-h-screen pb-20">
 
 {NAV}
@@ -154,7 +159,8 @@ def cierre(scripts=''):
 {LIGHTBOX}{LIGHTBOX_JS}
 {FOOTER_CREDITO}    <script src="/js/marcas-modal.js" defer></script>
     <script src="/js/instagram-modal.js" defer></script>
-{scripts}</body>
+{scripts}
+{WIDGET_GRUAS}</body>
 </html>
 '''
 
