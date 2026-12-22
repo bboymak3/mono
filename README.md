@@ -39,6 +39,7 @@ Requisitos: Python 3 con Pillow, y Node para compilar Tailwind.
 | Imágenes nuevas en cualquier página | `python3 scripts/optimizar_imagenes.py` (WebP, width/height, carga diferida) |
 | Datos de una comuna | `python3 scripts/contenido_comunas.py` |
 | Estructura de las landings de comunas (preguntas frecuentes, bloque Conoce, fotos en el contenido) | `python3 scripts/landing_comunas.py` |
+| Páginas nuevas o cambios en el sitio | `python3 scripts/generar_sitemap.py` (sitemap.xml, con lastmod según git) |
 | Páginas o imágenes del sitio | `python3 scripts/generar_sitemap_imagenes.py` |
 | Fotos nuevas de trabajos (el dueño las envía) | Seguir la skill `.claude/skills/fotos-volantes/SKILL.md`: `python3 scripts/publicar_fotos.py scripts/datos/fotos/<lote>.json` |
 | Clases de Tailwind nuevas en HTML o JS | `npx tailwindcss@3.4.17 -c tailwind.config.js -i css/tailwind.src.css -o css/tailwind.css --minify` |
