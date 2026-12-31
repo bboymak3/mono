@@ -1,8 +1,10 @@
-/* Botón flotante de YouTube + ventana con la lista de videos del negocio.
+/* Botón flotante de YouTube + ventana con los videos de la lista del negocio.
+   La ventana muestra un carrusel deslizable de portadas en 4:3; al tocar una, el video se reproduce arriba.
    Archivo único, sin dependencias. Solo agrega elementos nuevos con prefijo "ytl-".
    Uso: <script src="/youtube-lista.js" data-lista="ID_DE_LA_LISTA" defer></script>
    Opcionales: data-abajo="96" (px desde abajo), data-lado="izquierda|derecha",
-   data-encima="selector CSS" (se pone justo encima de ese botón flotante si está visible). */
+   data-encima="selector CSS" (se pone justo encima de ese botón flotante si está visible),
+   data-api="https://..." (de dónde lee la lista de videos). */
 (function () {
   if (window.__ytlListo) return; window.__ytlListo = true;
   var yo = document.currentScript;
@@ -11,50 +13,115 @@
   var abajo = parseInt((yo.getAttribute('data-abajo') || '96'), 10) || 96;
   var lado = yo.getAttribute('data-lado') === 'derecha' ? 'right' : 'left';
   var encima = yo.getAttribute('data-encima') || '';
+  var api = (yo.getAttribute('data-api') || 'https://ensantiago.mecanico247.com').replace(/\/+$/, '');
   var urlLista = 'https://www.youtube.com/playlist?list=' + lista;
-  var urlVer = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + lista + '&rel=0&playsinline=1';
   var css =
     '.ytl-btn{position:fixed;' + lado + ':16px;bottom:' + abajo + 'px;z-index:9990;width:54px;height:54px;border-radius:50%;border:0;padding:0;background:#ff0000;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;cursor:pointer}' +
     '.ytl-btn svg{width:28px;height:28px}' +
     '.ytl-fondo{position:fixed;inset:0;z-index:9991;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}' +
     '.ytl-fondo.ytl-abierto{display:flex}' +
-    '.ytl-hoja{background:#fff;color:#111;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:12px 16px 20px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;box-sizing:border-box}' +
+    '.ytl-hoja{background:#fff;color:#111;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:12px 16px 18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;box-sizing:border-box}' +
     '@media(min-width:700px){.ytl-fondo{align-items:center}.ytl-hoja{border-radius:20px}}' +
-    '.ytl-raya{width:40px;height:5px;border-radius:3px;background:#ccc;margin:0 auto 12px}' +
+    '.ytl-raya{width:40px;height:5px;border-radius:3px;background:#ccc;margin:0 auto 10px}' +
     '.ytl-hoja h2{font-size:19px;line-height:1.3;margin:0 0 4px;color:#111;font-weight:700}' +
-    '.ytl-hoja p{font-size:14px;color:#555;margin:0 0 12px}' +
-    '.ytl-video{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;margin:0 0 12px}' +
-    '.ytl-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}' +
+    '.ytl-hoja p{font-size:14px;color:#555;margin:0 0 10px}' +
+    '.ytl-video{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;margin:0 0 6px}' +
+    '.ytl-video iframe,.ytl-video img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}' +
+    '.ytl-jugar{position:absolute;inset:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
+    '.ytl-jugar span{width:68px;height:48px;border-radius:12px;background:#ff0000;display:flex;align-items:center;justify-content:center}' +
+    '.ytl-jugar span:after{content:"";border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}' +
+    '.ytl-titulo{font-size:14px;font-weight:600;color:#222;text-align:left;margin:0 2px 10px;min-height:18px}' +
+    '.ytl-carrusel{position:relative;margin:0 -4px 12px}' +
+    '.ytl-pista{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 4px 8px;scrollbar-width:thin}' +
+    '.ytl-item{flex:0 0 42%;max-width:180px;scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;text-align:left;color:#222}' +
+    '.ytl-item .ytl-portada{position:relative;width:100%;padding-top:75%;border-radius:10px;overflow:hidden;background:#ddd;outline:3px solid transparent;outline-offset:-3px}' +
+    '.ytl-item .ytl-portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}' +
+    '.ytl-item.ytl-activo .ytl-portada{outline-color:#ff0000}' +
+    '.ytl-item small{display:block;font-size:12px;line-height:1.3;margin-top:5px;max-height:3.9em;overflow:hidden}' +
+    '.ytl-flecha{position:absolute;top:30%;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:34px;cursor:pointer;display:none;z-index:1}' +
+    '@media(hover:hover){.ytl-flecha{display:block}}' +
+    '.ytl-izq{left:6px}.ytl-der{right:6px}' +
     '.ytl-ir{display:block;background:#ff0000;color:#fff!important;text-decoration:none;font-weight:700;padding:13px;border-radius:14px;font-size:16px}' +
     '.ytl-cerrar{margin-top:8px;background:none;border:0;color:#555;font-size:15px;padding:8px 16px;cursor:pointer}';
   var icono = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
+  function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
   function montar() {
-    var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'ytl-btn';
+    var s = el('style'); s.textContent = css; document.head.appendChild(s);
+    var b = el('button', 'ytl-btn'); b.type = 'button';
     b.setAttribute('aria-label', 'Ver nuestros trabajos en video'); b.title = 'Nuestros videos'; b.innerHTML = icono;
-    var f = document.createElement('div'); f.className = 'ytl-fondo'; f.setAttribute('aria-hidden', 'true');
+    var f = el('div', 'ytl-fondo'); f.setAttribute('aria-hidden', 'true');
     f.innerHTML = '<div class="ytl-hoja" role="dialog" aria-modal="true" aria-label="Nuestros trabajos en video"><div class="ytl-raya"></div>' +
-      '<h2>Mira nuestros trabajos en video</h2><p>Trabajos reales, paso a paso.</p>' +
-      '<div class="ytl-video"></div>' +
+      '<h2>Mira nuestros trabajos en video</h2><p>Desliza y elige el video que quieres ver.</p>' +
+      '<div class="ytl-video"></div><div class="ytl-titulo"></div>' +
+      '<div class="ytl-carrusel"><button type="button" class="ytl-flecha ytl-izq" aria-label="Videos anteriores">&#8249;</button>' +
+      '<div class="ytl-pista"></div><button type="button" class="ytl-flecha ytl-der" aria-label="Más videos">&#8250;</button></div>' +
       '<a class="ytl-ir" href="' + urlLista + '" target="_blank" rel="noopener">Ver todos en YouTube</a>' +
       '<button type="button" class="ytl-cerrar">Cerrar</button></div>';
-    var caja = f.querySelector('.ytl-video'), foco = null;
+    var caja = f.querySelector('.ytl-video'), titulo = f.querySelector('.ytl-titulo'),
+      pista = f.querySelector('.ytl-pista'), carrusel = f.querySelector('.ytl-carrusel'), foco = null,
+      videos = null, actual = -1;
+    function portadaGrande(i) {
+      var v = videos[i]; actual = i; caja.innerHTML = '';
+      var im = el('img'); im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; caja.appendChild(im);
+      var j = el('button', 'ytl-jugar'); j.type = 'button'; j.setAttribute('aria-label', 'Reproducir ' + v.titulo);
+      j.innerHTML = '<span></span>'; j.addEventListener('click', function () { reproducir(i); }); caja.appendChild(j);
+      titulo.textContent = v.titulo;
+      marcar(i);
+    }
+    function reproducir(i) {
+      var v = videos[i]; actual = i; caja.innerHTML = '';
+      var fr = el('iframe'); fr.title = v.titulo || 'Video';
+      fr.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&playsinline=1&list=' + lista;
+      fr.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture'; fr.allowFullscreen = true;
+      caja.appendChild(fr); titulo.textContent = v.titulo; marcar(i);
+    }
+    function marcar(i) {
+      var items = pista.children;
+      for (var k = 0; k < items.length; k++) items[k].classList.toggle('ytl-activo', k === i);
+    }
+    function sinCarrusel() {
+      carrusel.style.display = 'none'; titulo.style.display = 'none';
+      f.querySelector('p').textContent = 'Trabajos reales, paso a paso.';
+      caja.innerHTML = '';
+      var fr = el('iframe'); fr.title = 'Lista de videos en YouTube';
+      fr.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + lista + '&rel=0&playsinline=1';
+      fr.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture'; fr.allowFullscreen = true;
+      caja.appendChild(fr);
+    }
+    function armar() {
+      pista.innerHTML = '';
+      videos.forEach(function (v, i) {
+        var it = el('button', 'ytl-item'); it.type = 'button';
+        var po = el('span', 'ytl-portada'); po.style.display = 'block';
+        var im = el('img'); im.loading = 'lazy'; im.alt = ''; im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
+        po.appendChild(im); it.appendChild(po);
+        var t = el('small'); t.textContent = v.titulo; it.appendChild(t);
+        it.addEventListener('click', function () { reproducir(i); });
+        pista.appendChild(it);
+      });
+      portadaGrande(0);
+    }
+    function cargar() {
+      if (videos) { if (actual < 0) portadaGrande(0); return; }
+      fetch(api + '/api/lista/' + encodeURIComponent(lista)).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var vs = d && d.videos ? d.videos.filter(function (v) { return /^[\w-]{11}$/.test(v.id); }) : [];
+          if (!vs.length) { videos = null; sinCarrusel(); return; }
+          videos = vs.map(function (v) { return { id: v.id, titulo: String(v.titulo || '') }; }); armar();
+        }).catch(function () { sinCarrusel(); });
+    }
     function abrir() {
       foco = document.activeElement;
-      if (!caja.firstChild) {
-        var i = document.createElement('iframe');
-        i.src = urlVer; i.title = 'Lista de videos en YouTube'; i.loading = 'lazy';
-        i.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture'; i.allowFullscreen = true;
-        caja.appendChild(i);
-      }
       f.classList.add('ytl-abierto'); f.setAttribute('aria-hidden', 'false');
-      f.querySelector('.ytl-cerrar').focus();
+      cargar(); f.querySelector('.ytl-cerrar').focus();
     }
     function cerrar() {
       f.classList.remove('ytl-abierto'); f.setAttribute('aria-hidden', 'true');
-      caja.innerHTML = '';
+      if (videos) portadaGrande(actual < 0 ? 0 : actual); else caja.innerHTML = '';
       if (foco && foco.focus) foco.focus();
     }
+    f.querySelector('.ytl-izq').addEventListener('click', function () { pista.scrollBy({ left: -pista.clientWidth * 0.8, behavior: 'smooth' }); });
+    f.querySelector('.ytl-der').addEventListener('click', function () { pista.scrollBy({ left: pista.clientWidth * 0.8, behavior: 'smooth' }); });
     b.addEventListener('click', abrir);
     f.addEventListener('click', function (e) { if (e.target === f || e.target.classList.contains('ytl-cerrar')) cerrar(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && f.classList.contains('ytl-abierto')) cerrar(); });
