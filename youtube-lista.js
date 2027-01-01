@@ -18,7 +18,7 @@
   var css =
     '.ytl-btn{position:fixed;' + lado + ':16px;bottom:' + abajo + 'px;z-index:9990;width:54px;height:54px;border-radius:50%;border:0;padding:0;background:#ff0000;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;cursor:pointer}' +
     '.ytl-btn svg{width:28px;height:28px}' +
-    '.ytl-fondo{position:fixed;inset:0;z-index:9991;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}' +
+    '.ytl-fondo{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}' +
     '.ytl-fondo.ytl-abierto{display:flex}' +
     '.ytl-hoja{background:#fff;color:#111;width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:20px 20px 0 0;padding:12px 16px 18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;box-sizing:border-box}' +
     '@media(min-width:700px){.ytl-fondo{align-items:center}.ytl-hoja{border-radius:20px}}' +
