@@ -82,7 +82,6 @@
     // Botón de YouTube con la lista de Tapizado de volantes (archivo aparte: /youtube-lista.js)
     var yt = document.createElement('script');
     yt.src = '/youtube-lista.js?v=2'; yt.defer = true;
-    yt.setAttribute('data-api', 'https://boton-youtube.mecanico247.pages.dev');
     yt.setAttribute('data-lista', 'PLeznUIF2Dn8E');
     yt.setAttribute('data-encima', '.tienda-flotante');
     document.head.appendChild(yt);
